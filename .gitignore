@@ -1,0 +1,18 @@
+# Data files — message content and contacts. Never commit these.
+sms.db
+sms.db.*
+*.jsonl
+contacts-cache.json
+account-nicknames.json
+state.json
+bb-score-state.json
+bb-feed-status.json
+watchdog-state.json
+*.log
+*.pid
+*.lock
+mac-relay/approvals/*.json
+!mac-relay/approvals/README.md
+__pycache__/
+*-venv/
+.env

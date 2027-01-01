@@ -1,0 +1,14 @@
+[Unit]
+Description=SMS/iMessage relay inbox (receives Shortcuts posts from your iPhone)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/sms-relay-toolkit
+EnvironmentFile=%h/.config/sms-relay.env
+ExecStart=/usr/bin/python3 %h/sms-relay-toolkit/server.py 8765
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

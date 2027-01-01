@@ -1,0 +1,15 @@
+[Unit]
+Description=Public tunnel for the SMS relay inbox (SSH remote-forward tunnel)
+After=network.target sms-relay.service
+Wants=sms-relay.service
+
+[Service]
+Type=simple
+Environment=HOME=%h
+EnvironmentFile=%h/.config/sms-relay-tunnel.env
+ExecStart=%h/sms-relay-toolkit/bin/tunl-tunnel.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
